@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+  
+</head>
+<body>
+    <nav>
+        <img src="images/images (1).jfif" alt="" class="logo" width="80px" height="80px">
+        <a href="HOME.HTML">Home</a>
+        <a href="tasks.html">Tasks</a>
+        <a href="Dashboard.html">Dashboard</a>
+    </nav>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>Dashboard</h2>
+
+    <ul>
+      <li onclick="showAllFacilitators()">Facilitators</li>
+      <li onclick="showSection('completed')">Completed Tasks</li>
+      <li onclick="showSection('pending')">Pending Tasks</li>
+      <hr>
+      <li onclick="logout()">Log Out</li>
+    </ul>
+
+    <!-- facilitators list -->
+    <div id="facilitatorList"></div>
+  </div>
+
+  <!-- MAIN AREA -->
+  <div class="main">
+    <h1>Overview</h1>
+
+    <div class="cards">
+      <div class="card"><h3>Total</h3><p id="totalTasks">0</p></div>
+      <div class="card"><h3>Completed</h3><p id="completedTasks">0</p></div>
+      <div class="card"><h3>Pending</h3><p id="pendingTasks">0</p></div>
+      <div class="card"><h3>Progress</h3><p id="percentage">0%</p></div>
+    </div>
+
+    <div id="sectionView"></div>
+  </div>
+
+</div>
+
+<!-- LOGOUT MODAL -->
+<div id="logoutModal" class="modal">
+  <div class="modal-box">
+    <p>Are you sure you want to exit?</p>
+    <button onclick="confirmLogout()">Yes</button>
+    <button onclick="closeLogout()">No</button>
+  </div>
+</div>
+
+<script>
+    // =====================
+// FACILITATORS
+// =====================
+const facilitators = ["Bonny", "Kelly", "Nassula", "Marion"];
+
+// =====================
+// GET TASKS (localStorage)
+// =====================
+function getTasks() {
+  return JSON.parse(localStorage.getItem("tasks")) || [];
+}
+
+// =====================
+// DASHBOARD SUMMARY
+// =====================
+function updateDashboard() {
+  let tasks = getTasks();
+
+  let total = tasks.length;
+  let completed = tasks.filter(t => t.status === "completed").length;
+  let pending = tasks.filter(t => t.status === "pending").length;
+
+  let percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+  document.getElementById("totalTasks").innerText = total;
+  document.getElementById("completedTasks").innerText = completed;
+  document.getElementById("pendingTasks").innerText = pending;
+  document.getElementById("percentage").innerText = percent + "%";
+}
+
+// =====================
+// SHOW ALL FACILITATORS
+// =====================
+function showAllFacilitators() {
+  let box = document.getElementById("facilitatorList");
+
+  box.innerHTML = `
+    <h3>Facilitators</h3>
+    <ul>
+      ${facilitators.map(name =>
+        `<li onclick="viewFacilitator('${name}')">${name}</li>`
+      ).join("")}
+    </ul>
+  `;
+}
+
+// =====================
+// VIEW ONE FACILITATOR
+// =====================
+function viewFacilitator(name) {
+  let tasks = getTasks().filter(t => t.assignedTo === name);
+
+  let total = tasks.length;
+  let completed = tasks.filter(t => t.status === "completed").length;
+  let pending = tasks.filter(t => t.status === "pending").length;
+
+  let percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+  document.getElementById("sectionView").innerHTML = `
+    <h2>${name}'s Dashboard</h2>
+    <p>Total Tasks: ${total}</p>
+    <p>Completed: ${completed}</p>
+    <p>Pending: ${pending}</p>
+    <p>Progress: ${percent}%</p>
+  `;
+}
+
+// =====================
+// FILTER SECTIONS
+// =====================
+function showSection(type) {
+  let tasks = getTasks();
+  let section = document.getElementById("sectionView");
+
+  let filtered = tasks.filter(t => t.status === type);
+
+  section.innerHTML = `
+    <h2>${type.toUpperCase()} TASKS</h2>
+    <ul>
+      ${filtered.map(t => `<li>${t.name} - ${t.assignedTo}</li>`).join("")}
+    </ul>
+  `;
+}
+
+// =====================
+// LOGOUT
+// =====================
+function logout() {
+  document.getElementById("logoutModal").style.display = "block";
+}
+
+function closeLogout() {
+  document.getElementById("logoutModal").style.display = "none";
+}
+
+function confirmLogout() {
+  window.location.href = "HOME.html";
+}
+
+// =====================
+// INIT
+// =====================
+updateDashboard();
+</script>
+</body>
+</html>

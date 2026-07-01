@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <img src="images/images (1).jfif" alt="" class="logo" width="80px" height="80px">
+        <a href="HOME.HTML">Home</a>
+        <a href="tasks.html">Tasks</a>
+        <a href="Dashboard.html">Dashboard</a>
+    </nav>
+ 
+    <section class="signup">
+        
+    <h2>TASK TRACKING SYSTEM</h2>
+    
+    <form action="login.php" method="POST">
+         <div class="form-box">
+            <H3>EMPLOYEE LOGIN FORM</H3>
+        <label for="">Username</label>
+        <input type="text" placeholder="username" id="name" name="username">
+        <label for="">Password</label>
+        <input type="password" placeholder="Password" id="password" name="password">
+        <div class="exit">
+<a href="tasks.html" id="btn">Login</a>
+<button id="btn1">Exit</button>
+        </div>
+    </div>
+    </form>
+
+    
+    </section>
+    <script>
+         const form = document.querySelector("form");
+        const Username = document.getElementById("name");
+        const Password = document.getElementById("password");
+        const a = document.getElementById("btn");
+        const button2 = document.getElementById("btn1")
+const inputs = document.querySelectorAll("input");
+
+//localStorage.setItem("Username", Username);
+//window.location.href="tasks.html"//
+
+
+
+a.addEventListener("click", function(event){
+            event.preventDefault();
+          
+          if (Username.value ===""|| Password.value===""){
+            alert("please fill all fields")
+    } else if (Password.value.length <=8){
+        alert("password must be 8 caracters long")
+ } else{
+        localStorage.setItem("Username", Username.value);
+
+        window.location.href = "tasks.html";
+ }
+        })
+
+        Username.addEventListener("input", function(){
+    if (Username.value===""){
+        Username.style.border="2px solid red"
+    } else{
+        Username.style.border="2px solid green"
+    }
+ 
+ })
+ Password.addEventListener("input", function(){
+    if (Password.value===""){
+        Password.style.border="2px solid red"
+    } else{
+        Password.style.border="2px solid green"
+    }
+ 
+ })
+
+ a.addEventListener("mouseenter", function(){
+    a.style.background="green"
+ })
+ a.addEventListener("mouseleave", function(){
+    a.style.background="blue"
+ })
+
+ button2.addEventListener("mouseenter", function(){
+    button2.style.background="red"
+ })
+ button2.addEventListener("mouseleave", function(){
+    button2.style.background="blue"
+ })
+ button2.addEventListener("click", function(){
+    alert("Are you sure you want to exit?")
+ })
+ 
+
+
+       
+
+
+
+
+
+    </script>
+
+    
+
+
+    
+</body>
+</html>
